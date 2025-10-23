@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laplace Edge Detection</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .card { max-width: 540px; padding: 24px; border: 1px solid #ddd; border-radius: 8px; }
+        h1 { margin-top: 0; }
+        input[type=file] { margin: 12px 0; }
+        button { padding: 8px 16px; }
+        .preview { margin-top: 24px; }
+    </style>
+    <script>
+        function showResult(event) {
+            event.preventDefault();
+            const form = document.getElementById('form');
+            const formData = new FormData(form);
+            fetch('/process', { method: 'POST', body: formData })
+              .then(resp => resp.blob())
+              .then(blob => {
+                const url = URL.createObjectURL(blob);
+                const img = document.getElementById('result');
+                img.src = url;
+                document.getElementById('preview').style.display = 'block';
+              })
+              .catch(e => alert('Hata: ' + e));
+        }
+    </script>
+    </head>
+<body>
+    <div class="card">
+        <h1>Laplace Edge Detection</h1>
+        <form id="form" onsubmit="showResult(event)">
+            <input type="file" name="file" accept="image/*" required />
+            <div>
+                <button type="submit">Process</button>
+            </div>
+        </form>
+        <div id="preview" class="preview" style="display:none;">
+            <h3>Result</h3>
+            <img id="result" alt="Laplace Output" />
+        </div>
+    </div>
+</body>
+</html>
+
+
